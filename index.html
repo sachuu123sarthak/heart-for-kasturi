@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kasturi ❤️</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Satoshi:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+:root {
+  --bg-dark: #0c0a09;
+  --glass: rgba(20,20,20,0.55);
+  --border: rgba(255,255,255,0.12);
+  --text: #eaeaea;
+  --grad: linear-gradient(135deg,#ff7aa2,#ff3b6f);
+}
+
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Satoshi',sans-serif; color:var(--text); background:var(--bg-dark); overflow:hidden; }
+
+/* Aurora background */
+.aurora {
+  position:fixed; inset:0; z-index:-3;
+  background:
+    radial-gradient(circle at 20% 30%, hsla(340,75%,60%,.35), transparent 60%),
+    radial-gradient(circle at 80% 40%, hsla(285,80%,58%,.30), transparent 60%),
+    radial-gradient(circle at 50% 80%, hsla(215,85%,55%,.25), transparent 60%),
+    radial-gradient(circle at 70% 20%, hsla(35,90%,60%,.25), transparent 60%);
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+@keyframes aurora {0%{filter:hue-rotate(0deg); transform:scale(1);}100%{filter:hue-rotate(25deg); transform:scale(1.1);}}
+
+/* Hearts canvas */
+#hearts { position:fixed; inset:0; z-index:-2; }
+
+/* Progress bar */
+.progress-wrap { position:fixed; top:18px; left:50%; transform:translateX(-50%); width:60%; height:6px; background:rgba(255,255,255,0.15); border-radius:999px; backdrop-filter:blur(10px); z-index:10; }
+.progress { height:100%; width:0%; background:var(--grad); border-radius:999px; transition: width .6s ease; }
+
+/* Container */
+.container { height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+
+/* Card */
+.card { width:100%; max-width:720px; background:var(--glass); backdrop-filter:blur(22px); border:1px solid var(--border); border-radius:22px; padding:40px 36px; box-shadow:0 30px 80px rgba(0,0,0,.55); display:none; }
+.card.active { display:block; }
+.icon { font-size:52px; text-align:center; margin-bottom:10px; animation:pulse 2s infinite; }
+@keyframes pulse {0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+h1,h2 { font-family:'Playfair Display',serif; background:linear-gradient(135deg,#ffd1dc,#ffffff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-align:center; }
+p { text-align:center; font-size:1.05rem; line-height:1.7; color:#ddd; }
+
+/* Buttons */
+.btn { margin-top:30px; display:inline-block; padding:14px 34px; background:var(--grad); color:#fff; border-radius:999px; border:none; font-size:1rem; cursor:pointer; box-shadow:0 0 20px rgba(255,80,120,.6); transition:transform .2s, box-shadow .2s; }
+.btn:hover { transform:translateY(-2px) scale(1.05); box-shadow:0 0 35px rgba(255,80,120,.9); }
+.btn:active { transform:scale(.97); }
+
+/* Final text */
+.final { font-size:1.3rem; margin-top:20px; display:none; }
+
+/* Mobile */
+@media (max-width:600px){ .card{padding:30px 24px;} }
+</style>
+</head>
+
+<body>
+<div class="aurora"></div>
+<canvas id="hearts"></canvas>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div class="card active">
+    <div class="icon">❤️</div>
+    <h1>Hey Kasturi,</h1>
+    <p>I know we’re miles apart, but distance can’t dim what I feel. Every day, thoughts of you bring warmth and light to my world, even when we’re apart. I wanted to make something that lets you feel it too, right now, in this little space I created just for you.</p>
+    <div style="text-align:center"><button class="btn" onclick="next()">Come with me</button></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <div class="icon">✨</div>
+    <h1>You are always with me</h1>
+    <p>Even though we can’t hold hands every day, every message, every memory, every smile you send reaches me. I carry them in my heart like little treasures. I want you to know, your presence in my life is my constant joy.</p>
+    <div style="text-align:center"><button class="btn" onclick="next()">Tell me more</button></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card">
+    <h2>Why I feel this way</h2>
+    <p>It’s the way your laughter lingers in my mind, the way your words comfort me across the distance, and the way even thinking about you makes everything brighter. There’s a warmth and strength in you that makes me feel closer, even when miles separate us. Each day apart only reminds me how much you mean to me.</p>
+    <div style="text-align:center"><button class="btn" onclick="next()">I feel it too</button></div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card">
+    <div class="icon">🌙</div>
+    <h1>Every moment counts</h1>
+    <p>From the small talks at night to the silly jokes that make us laugh, I cherish everything we share. Even in silence, even in separation, the bond we have grows stronger. I want you to feel this connection now, through these words, through this little world I made for you.</p>
+    <div style="text-align:center"><button class="btn" onclick="next()">Almost there</button></div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="card">
+    <div class="icon">💖</div>
+    <h1>My heart for you</h1>
+    <p>No matter the distance, my feelings for you remain unshaken. You are the thought I wake up to and the one I carry into dreams. I hope this little journey reminds you how much you are loved and cherished every single day.</p>
+    <div style="text-align:center"><button class="btn" id="finalBtn">Feel This</button></div>
+    <div class="final" id="finalText">Kasturi, even miles apart, you are the light of my life. ❤️</div>
+  </div>
+
+</div>
+
+<script>
+let step=0;
+const cards=document.querySelectorAll('.card');
+const progress=document.getElementById('progress');
+
+function next(){
+  gsap.to(cards[step],{opacity:0, scale:.95, duration:.4});
+  cards[step].classList.remove('active');
+  step++;
+  cards[step].classList.add('active');
+  gsap.fromTo(cards[step],{opacity:0,y:40},{opacity:1,y:0,duration:.6});
+  progress.style.width=((step)/(cards.length-1))*100+"%";
+}
+
+/* Final celebration */
+document.getElementById('finalBtn').onclick=()=>{
+  document.getElementById('finalBtn').style.display='none';
+  gsap.to("#finalText",{display:'block',opacity:1,y:-10,duration:.8});
+  confetti({particleCount:150,spread:80,origin:{y:1}});
+};
+
+/* Three.js floating hearts */
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1000);
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('hearts'),alpha:true});
+renderer.setSize(innerWidth,innerHeight);
+camera.position.z=5;
+
+const hearts=[];
+const geometry=new THREE.IcosahedronGeometry(0.15,1);
+const material=new THREE.MeshStandardMaterial({color:0xff5c8a,metalness:.6,roughness:.3});
+const light=new THREE.PointLight(0xffffff,1);
+light.position.set(5,5,5);
+scene.add(light);
+
+for(let i=0;i<20;i++){
+  const h=new THREE.Mesh(geometry,material);
+  h.position.set((Math.random()-0.5)*6,(Math.random()-0.5)*6,(Math.random()-0.5)*6);
+  scene.add(h);
+  hearts.push(h);
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  hearts.forEach(h=>{h.rotation.y+=0.003; h.position.y+=Math.sin(Date.now()*0.001)*0.0005;});
+  renderer.render(scene,camera);
+}
+animate();
+</script>
+
+</body>
+</html>
